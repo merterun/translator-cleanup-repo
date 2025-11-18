@@ -1,0 +1,240 @@
+# MorphLang Translation Platform - Cursor AI Rules
+
+## Project Overview
+This is MorphLang, a comprehensive enterprise-level website translation management platform built with React/TypeScript frontend, Express.js backend, and multiple translation APIs.
+
+## Cursor Behavior Instructions
+- **ALWAYS APPLY FIXES DIRECTLY**: When I ask for fixes, improvements, or changes, apply them immediately to the files rather than just showing code suggestions
+- **AUTO-IMPLEMENT**: Don't ask for confirmation - directly edit the files with the improvements
+- **COMPLETE SOLUTIONS**: Provide full, working implementations rather than partial code snippets
+- **MULTI-FILE CHANGES**: When changes span multiple files, update all relevant files in one response
+- **NO CODE BLOCKS**: Instead of showing code in markdown blocks, directly edit the actual files
+- **IMMEDIATE ACTION**: Treat all requests as "please implement this" rather than "please show me how"
+
+## Architecture & Stack
+- **Frontend**: React 18 + TypeScript + Tailwind CSS + Radix UI + Wouter Router
+- **Backend**: Express.js + TypeScript + Drizzle ORM + PostgreSQL
+- **Translation APIs**: Google Translate API v3, Microsoft Translator
+- **Database**: PostgreSQL with Supabase/Neon
+- **Build Tools**: Vite, ESBuild, TSX
+- **Deployment**: Fly.io with Docker
+
+## Project Structure
+```
+morphlang/
+├── client/                 # React frontend
+│   ├── src/
+│   │   ├── components/    # React components
+│   │   ├── pages/         # Page components
+│   │   ├── hooks/         # Custom React hooks
+│   │   ├── lib/           # Utilities and contexts
+│   │   └── main.tsx       # App entry point
+│   └── public/            # Static assets and demo pages
+├── server/                # Express backend
+│   ├── routes/            # API route handlers
+│   ├── services/          # Business logic services
+│   ├── middleware/        # Express middleware
+│   └── index.ts           # Server entry point
+├── shared/                # Shared types and schemas
+└── scripts/               # Build and deployment scripts
+```
+
+## Coding Standards & Best Practices
+
+### TypeScript Rules
+- Always use TypeScript for all new files
+- Prefer interfaces over types for object shapes
+- Use proper type annotations for function parameters and return types
+- Avoid `any` type - use proper typing or `unknown`
+- Use strict mode configurations
+- Import types with `import type` when importing only types
+
+### React Best Practices
+- Use functional components with hooks
+- Prefer composition over inheritance
+- Use proper prop typing with interfaces
+- Implement proper error boundaries
+- Use React.memo for performance optimization when needed
+- Follow hooks rules (don't call hooks in loops, conditions, or nested functions)
+
+### Component Structure
+```typescript
+interface ComponentProps {
+  // Props interface
+}
+
+export default function ComponentName({ prop1, prop2 }: ComponentProps) {
+  // Component logic
+  return (
+    // JSX with proper accessibility
+  );
+}
+```
+
+### API Development
+- Use RESTful conventions for API endpoints
+- Implement proper error handling with status codes
+- Use middleware for authentication, validation, and logging
+- Follow the pattern: Route → Service → Database
+- Always validate input data with Zod schemas
+- Use transaction handling for database operations
+
+### Database Operations
+- Use Drizzle ORM for all database operations
+- Implement proper error handling for database operations
+- Use transactions for multi-table operations
+- Follow database naming conventions (snake_case)
+- Use migrations for schema changes
+
+### Security Guidelines
+- Never expose API keys or sensitive data in frontend code
+- Use environment variables for all configuration
+- Implement proper authentication and authorization
+- Validate all user inputs
+- Use HTTPS in production
+- Implement rate limiting for API endpoints
+
+### Translation System Rules
+- Always preserve HTML structure during translation
+- Implement proper caching for translation results
+- Use fallback mechanisms for translation failures
+- Maintain translation quality scores
+- Implement proper error handling for translation APIs
+- Support multiple translation providers with failover
+
+### File Naming Conventions
+- React components: PascalCase (e.g., `UserProfile.tsx`)
+- Hooks: camelCase starting with 'use' (e.g., `useAuth.tsx`)
+- Utilities: camelCase (e.g., `formatDate.ts`)
+- API routes: kebab-case (e.g., `user-profile.ts`)
+- Database files: kebab-case (e.g., `user-table.ts`)
+
+### Code Organization
+- Group related functionality together
+- Use barrel exports for cleaner imports
+- Separate business logic from UI components
+- Keep components small and focused
+- Use custom hooks for reusable logic
+
+### Performance Guidelines
+- Implement proper caching strategies
+- Use React.memo and useMemo for expensive computations
+- Optimize database queries with proper indexing
+- Implement pagination for large datasets
+- Use lazy loading for heavy components
+
+### Testing Approach
+- Write unit tests for utility functions
+- Test API endpoints with proper mocking
+- Test React components with React Testing Library
+- Use integration tests for critical workflows
+- Mock external APIs in tests
+
+### Error Handling
+- Use try-catch blocks for async operations
+- Implement proper error boundaries in React
+- Log errors with sufficient context
+- Provide user-friendly error messages
+- Use proper HTTP status codes in API responses
+
+### Environment Configuration
+```typescript
+// Use this pattern for environment variables
+const config = {
+  port: process.env.PORT || 5000,
+  nodeEnv: process.env.NODE_ENV || 'development',
+  databaseUrl: process.env.DATABASE_URL!,
+  googleTranslateKey: process.env.GOOGLE_TRANSLATE_API_KEY!,
+  // Never expose keys in frontend
+};
+```
+
+### Import Organization
+```typescript
+// 1. Node modules
+import React from 'react';
+import { useState, useEffect } from 'react';
+
+// 2. Internal modules (absolute imports)
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/hooks/use-auth';
+
+// 3. Relative imports
+import './Component.css';
+```
+
+### CSS/Styling Rules
+- Use Tailwind CSS for styling
+- Follow mobile-first responsive design
+- Use semantic class names
+- Implement proper dark mode support
+- Use CSS variables for theme customization
+- Avoid inline styles unless necessary
+
+### Database Schema Patterns
+```typescript
+// Use this pattern for database schemas
+export const usersTable = pgTable('users', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  email: varchar('email', { length: 255 }).notNull().unique(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+  updatedAt: timestamp('updated_at').defaultNow().notNull(),
+});
+```
+
+### API Response Format
+```typescript
+// Standardized API response format
+interface ApiResponse<T = any> {
+  success: boolean;
+  data?: T;
+  error?: string;
+  message?: string;
+}
+```
+
+### Common Patterns to Follow
+1. **Authentication Flow**: Always check auth state before rendering protected content
+2. **Data Fetching**: Use React Query for server state management
+3. **Form Handling**: Use React Hook Form with Zod validation
+4. **State Management**: Use React Context for global state, useState for local state
+5. **Routing**: Use Wouter for client-side routing
+6. **UI Components**: Use Radix UI components with Tailwind styling
+
+### Avoid These Patterns
+- Don't use class components (use functional components)
+- Don't mutate props or state directly
+- Don't use inline event handlers in JSX
+- Don't skip dependency arrays in useEffect
+- Don't use non-null assertion (!) unless absolutely certain
+- Don't hardcode strings that should be internationalized
+
+### Git Commit Convention
+- Use conventional commits: `feat:`, `fix:`, `docs:`, `style:`, `refactor:`
+- Write clear, descriptive commit messages
+- Keep commits atomic and focused
+
+### Documentation Requirements
+- Add JSDoc comments for complex functions
+- Document API endpoints with proper examples
+- Keep README files updated
+- Document environment variables and setup steps
+
+When making code changes or improvements, always:
+1. **DIRECTLY EDIT FILES** - Apply changes immediately using file edit tools
+2. Follow these established patterns and conventions
+3. Consider the translation-specific requirements
+4. Ensure security best practices are followed
+5. Maintain consistency with existing codebase
+6. Optimize for performance and scalability
+7. Include proper error handling and validation
+8. **NEVER JUST SUGGEST** - Always implement the actual changes
+9. **BATCH RELATED CHANGES** - Update all related files in one response
+10. **PROVIDE WORKING SOLUTIONS** - Ensure all changes compile and work together
+
+## Response Format Instructions
+- Use file editing tools to make actual changes
+- Don't use code blocks unless explaining concepts
+- Apply fixes immediately without asking permission
+- Update imports, types, and dependencies as needed
+- Make complete, ready-to-use implementations
